@@ -16683,7 +16683,7 @@
    }
   ],
   "page_offre": {
-   "lu_le": "2026-11-28T10:07+00:00",
+   "lu_le": "2026-11-28T14:31+00:00",
    "lien_deal": "https://www.pepper.pl/promocje/odkurzacz-pionowy-dyson-v12-detect-slim-absolute-150-aw-do-60-min-lcd-fluffy-at-allegro-1398183",
    "page_deal": {
     "code": 200,
@@ -16700,14 +16700,15 @@
    "type_page": "deal Pepper",
    "marchand": {
     "lien": "https://allegro.pl/affiliate?redirect_url=https%3A%2F%2Fallegro.pl%2Foferta%2Fodkurzacz-pionowy-dyson-v12-detect-slim-absolute-szary-16521404412%3Futm_medium%3Dafiliacja",
-    "code": null,
+    "code": 403,
     "lu": false,
     "domaine": "allegro.pl",
-    "erreur": "TimeoutError: The read operation timed out"
+    "erreur": "HTTP 403",
+    "bloque": true
    },
    "livraison_france": "non",
-   "resume": "page du bon plan lue à 10:07 UTC : offre active, 1641.45 affiché, marchand 34_3 ; allegro.pl refuse les robots (TimeoutError: The read operation timed out) ; livraison France : non",
-   "lectures": 16,
+   "resume": "page du bon plan lue à 14:31 UTC : offre active, 1641.45 affiché, marchand 34_3 ; allegro.pl refuse les robots (HTTP 403) ; livraison France : non",
+   "lectures": 17,
    "premiere_lecture": "2026-11-26T18:39+00:00"
   },
   "denicheur": "A"
@@ -21634,7 +21635,7 @@
    }
   ],
   "page_offre": {
-   "lu_le": "2026-11-28T09:57+00:00",
+   "lu_le": "2026-11-28T14:31+00:00",
    "lien_deal": "https://www.dealabs.com/bons-plans/jeu-ps5-gran-turismo-7-3471149",
    "page_deal": {
     "code": 200,
@@ -21652,16 +21653,14 @@
    "marchand": {
     "lien": "https://www.amazon.de/dp/B089ZKD5RL",
     "code": 200,
-    "lu": true,
+    "lu": false,
     "domaine": "amazon.de",
-    "titre": "Gran Turismo 7 | Standard Edition [PlayStation 5] : Amazon.de: PC & Video Games",
-    "prix": null,
-    "disponibilite": "en stock (panier)",
-    "extrait": "Gran Turismo 7 | Standard Edition [PlayStation 5] : Amazon.de: PC & Video Games Skip to Main content About this item About this item About this item Buying options Compare with similar items Videos Reviews Keyboard shortcuts Search ALT + / Basket shift + ALT + C Home shift + ALT + H Orders shift + ALT + O Add to basket shift + ALT + K Product summary shift + ALT + D Show/Hide shortcuts shift + ALT + Z To move between items, use your keyboard's up or down arrows. .de Deliver to United States Software Select the department you want to search in All Departments Black Friday Week Alexa Skills Amazon Devices Amazon Global Store Amazon Haul Amazon Resale Apps & Games Audible Audiobooks Automotive "
+    "erreur": "page anti-robot (captcha)",
+    "bloque": true
    },
    "livraison_france": "oui",
-   "resume": "page du bon plan lue à 09:57 UTC : offre active, 19.99 affiché, marchand 53_3 ; fiche amazon.de lue, en stock (panier) ; livraison France : oui",
-   "lectures": 11,
+   "resume": "page du bon plan lue à 14:31 UTC : offre active, 19.99 affiché, marchand 53_3 ; amazon.de refuse les robots (page anti-robot (captcha)) ; livraison France : oui",
+   "lectures": 12,
    "premiere_lecture": "2026-11-27T00:20+00:00"
   },
   "denicheur": "A"
@@ -32356,18 +32355,18 @@
    }
   ],
   "page_offre": {
-   "lu_le": "2026-11-28T09:58+00:00",
+   "lu_le": "2026-11-28T14:31+00:00",
    "lien_deal": "https://www.chollometro.com/ofertas/horizon-forbidden-west-ps5-2093141",
    "page_deal": {
     "code": 200,
     "lu": true
    },
    "expiree": false,
-   "prix_page": 24.9,
-   "prix_ailleurs_annonce": 39.9,
+   "prix_page": 26.27,
+   "prix_ailleurs_annonce": null,
    "port_page": null,
    "code_promo": null,
-   "marchand_page": "170_1",
+   "marchand_page": "173_2",
    "description": "La comunidad de compras m\\u00e1s grande del mundo",
    "lien_marchand": "https://www.pccomponentes.com/horizon-forbidden-west-ps5",
    "type_page": "deal Pepper",
@@ -32380,8 +32379,8 @@
     "bloque": true
    },
    "livraison_france": "oui",
-   "resume": "page du bon plan lue à 09:58 UTC : offre active, 24.9 affiché, marchand 170_1 ; pccomponentes.com refuse les robots (HTTP 403) ; livraison France : oui",
-   "lectures": 6,
+   "resume": "page du bon plan lue à 14:31 UTC : offre active, 26.27 affiché, marchand 173_2 ; pccomponentes.com refuse les robots (HTTP 403) ; livraison France : oui",
+   "lectures": 7,
    "premiere_lecture": "2026-11-27T11:18+00:00"
   },
   "denicheur": "A"
@@ -34995,7 +34994,7 @@
    }
   ],
   "page_offre": {
-   "lu_le": "2026-11-28T09:58+00:00",
+   "lu_le": "2026-11-28T14:31+00:00",
    "lien_deal": "https://www.mydealz.de/deals/garmin-forerunner-265-2883961",
    "page_deal": {
     "code": 200,
@@ -35008,10 +35007,10 @@
    "code_promo": "DEBF23",
    "marchand_page": "483_3",
    "description": "The world\\u2019s largest shopping community with Europe\\u2019s leading shopping rewards company.",
-   "lien_marchand": "https://login.aliexpress.us/sync_cookie_write.htm?acs_random_token=9584be1b98b948e49a37fed2b2730015&xman_goto=https%3A%2F%2Fwww.aliexpress.us%2Fitem%2F3256812184600478.html%3Fdp%3Dppr-de-2466586326%26aff_fcid%3Dbdc4e680e4be4ca0ba945b989dd0848b-1795859891705-05277-_c3SIVU81%26tt%3DCPS_NORMAL%26aff_fsk%3D_c3SIVU81%26aff_platform%3Dportals-tool%26sk%3D_c3SIVU81%26aff_trace_key%3Dbdc4e680e4be4ca0ba945b989dd0848b-1795859891705-05277-_c3SIVU81%26terminal_id%3De67fedf28c6047cfada4b4874045d633%26afSmartRedirect%3Dy%26gatewayAdapt%3Dglo2usa4itemAdapt%26_randl_shipto%3DUS&_ga=GA1.1.335545267219241.1795859894084",
+   "lien_marchand": "https://login.aliexpress.us/sync_cookie_write.htm?acs_random_token=e1d6bbc2488641a2954af5b863a55960&xman_goto=https%3A%2F%2Fwww.aliexpress.us%2Fitem%2F3256812184600478.html%3Fdp%3Dppr-de-2466784278%26aff_fcid%3Dd34027ea10a84809bde381f79dd387a5-1795876288637-04641-_c3SIVU81%26tt%3DCPS_NORMAL%26aff_fsk%3D_c3SIVU81%26aff_platform%3Dportals-tool%26sk%3D_c3SIVU81%26aff_trace_key%3Dd34027ea10a84809bde381f79dd387a5-1795876288637-04641-_c3SIVU81%26terminal_id%3D52ccac79ddb745f4b819b6b92834d638%26afSmartRedirect%3Dy%26gatewayAdapt%3Dglo2usa4itemAdapt%26_randl_shipto%3DUS&_ga=GA1.1.2142080130023212.1795876291266",
    "type_page": "deal Pepper",
    "marchand": {
-    "lien": "https://login.aliexpress.us/sync_cookie_write.htm?acs_random_token=9584be1b98b948e49a37fed2b2730015&xman_goto=https%3A%2F%2Fwww.aliexpress.us%2Fitem%2F3256812184600478.html%3Fdp%3Dppr-de-2466586326%26aff_fcid%3Dbdc4e680e4be4ca0ba945b989dd0848b-1795859891705-05277-_c3SIVU81%26tt%3DCPS_NORMAL%26aff_fsk%3D_c3SIVU81%26aff_platform%3Dportals-tool%26sk%3D_c3SIVU81%26aff_trace_key%3Dbdc4e680e4be4ca0ba945b989dd0848b-1795859891705-05277-_c3SIVU81%26terminal_id%3De67fedf28c6047cfada4b4874045d633%26afSmartRedirect%3Dy%26gatewayAdapt%3Dglo2usa4itemAdapt%26_randl_shipto%3DUS&_ga=GA1.1.335545267219241.1795859894084",
+    "lien": "https://login.aliexpress.us/sync_cookie_write.htm?acs_random_token=e1d6bbc2488641a2954af5b863a55960&xman_goto=https%3A%2F%2Fwww.aliexpress.us%2Fitem%2F3256812184600478.html%3Fdp%3Dppr-de-2466784278%26aff_fcid%3Dd34027ea10a84809bde381f79dd387a5-1795876288637-04641-_c3SIVU81%26tt%3DCPS_NORMAL%26aff_fsk%3D_c3SIVU81%26aff_platform%3Dportals-tool%26sk%3D_c3SIVU81%26aff_trace_key%3Dd34027ea10a84809bde381f79dd387a5-1795876288637-04641-_c3SIVU81%26terminal_id%3D52ccac79ddb745f4b819b6b92834d638%26afSmartRedirect%3Dy%26gatewayAdapt%3Dglo2usa4itemAdapt%26_randl_shipto%3DUS&_ga=GA1.1.2142080130023212.1795876291266",
     "code": 302,
     "lu": false,
     "domaine": "login.aliexpress.us",
@@ -35019,8 +35018,8 @@
     "bloque": true
    },
    "livraison_france": "oui",
-   "resume": "page du bon plan lue à 09:58 UTC : offre expirée, 194.43 affiché, code DEBF23, marchand 483_3 ; login.aliexpress.us refuse les robots (HTTP 302) ; livraison France : oui",
-   "lectures": 5,
+   "resume": "page du bon plan lue à 14:31 UTC : offre expirée, 194.43 affiché, code DEBF23, marchand 483_3 ; login.aliexpress.us refuse les robots (HTTP 302) ; livraison France : oui",
+   "lectures": 6,
    "premiere_lecture": "2026-11-27T14:24+00:00"
   },
   "denicheur": "A"

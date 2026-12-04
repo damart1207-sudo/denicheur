@@ -16688,7 +16688,7 @@
    }
   ],
   "page_offre": {
-   "lu_le": "2026-12-03T19:53+00:00",
+   "lu_le": "2026-12-04T06:48+00:00",
    "lien_deal": "https://www.pepper.pl/promocje/odkurzacz-pionowy-dyson-v12-detect-slim-absolute-150-aw-do-60-min-lcd-fluffy-at-allegro-1398183",
    "page_deal": {
     "code": 200,
@@ -16705,14 +16705,15 @@
    "type_page": "deal Pepper",
    "marchand": {
     "lien": "https://allegro.pl/affiliate?redirect_url=https%3A%2F%2Fallegro.pl%2Foferta%2Fodkurzacz-pionowy-dyson-v12-detect-slim-absolute-szary-16521404412%3Futm_medium%3Dafiliacja",
-    "code": null,
+    "code": 403,
     "lu": false,
     "domaine": "allegro.pl",
-    "erreur": "TimeoutError: The read operation timed out"
+    "erreur": "HTTP 403",
+    "bloque": true
    },
    "livraison_france": "non",
-   "resume": "page du bon plan lue à 19:53 UTC : offre expirée, 149.0 affiché, marchand 11_2 ; allegro.pl refuse les robots (TimeoutError: The read operation timed out) ; livraison France : non",
-   "lectures": 35,
+   "resume": "page du bon plan lue à 06:48 UTC : offre expirée, 149.0 affiché, marchand 11_2 ; allegro.pl refuse les robots (HTTP 403) ; livraison France : non",
+   "lectures": 36,
    "premiere_lecture": "2026-11-26T18:39+00:00"
   },
   "denicheur": "A"
@@ -19288,7 +19289,7 @@
    }
   ],
   "page_offre": {
-   "lu_le": "2026-12-03T19:54+00:00",
+   "lu_le": "2026-12-04T06:49+00:00",
    "lien_deal": "https://www.chollometro.com/ofertas/garmin-forerunner-265-envio-desde-espana-2051213",
    "page_deal": {
     "code": 200,
@@ -19301,19 +19302,19 @@
    "code_promo": "AEES20 + Pago con PayPal",
    "marchand_page": "171_4",
    "description": "La comunidad de compras m\\u00e1s grande del mundo",
-   "lien_marchand": "https://login.aliexpress.us/sync_cookie_write.htm?acs_random_token=65761d61c37c4cdab57404242d997405&xman_goto=https%3A%2F%2Fwww.aliexpress.us%2Fitem%2F3256812076381105.html%3Fdp%3Dppr-es-1049737849%26aff_fcid%3Ddbf0ce569ce54ecab64c256c58492861-1796327665478-02862-_c3SIVU81%26tt%3DCPS_NORMAL%26aff_fsk%3D_c3SIVU81%26aff_platform%3Dportals-tool%26sk%3D_c3SIVU81%26aff_trace_key%3Ddbf0ce569ce54ecab64c256c58492861-1796327665478-02862-_c3SIVU81%26terminal_id%3D93571fce287e43839422027722587e5f%26afSmartRedirect%3Dy%26gatewayAdapt%3Dglo2usa4itemAdapt%26_randl_shipto%3DUS&_ga=GA1.1.1971637192079059.1796327670255",
+   "lien_marchand": "https://www.aliexpress.com/item/1005012262695857.html?dp=ppr-es-1049860535&tt=CPS_NORMAL&sk=_okXhM1x&terminal_id=465d8c59197c44e88e2f1e5112e43460&afSmartRedirect=y",
    "type_page": "deal Pepper",
    "marchand": {
-    "lien": "https://login.aliexpress.us/sync_cookie_write.htm?acs_random_token=65761d61c37c4cdab57404242d997405&xman_goto=https%3A%2F%2Fwww.aliexpress.us%2Fitem%2F3256812076381105.html%3Fdp%3Dppr-es-1049737849%26aff_fcid%3Ddbf0ce569ce54ecab64c256c58492861-1796327665478-02862-_c3SIVU81%26tt%3DCPS_NORMAL%26aff_fsk%3D_c3SIVU81%26aff_platform%3Dportals-tool%26sk%3D_c3SIVU81%26aff_trace_key%3Ddbf0ce569ce54ecab64c256c58492861-1796327665478-02862-_c3SIVU81%26terminal_id%3D93571fce287e43839422027722587e5f%26afSmartRedirect%3Dy%26gatewayAdapt%3Dglo2usa4itemAdapt%26_randl_shipto%3DUS&_ga=GA1.1.1971637192079059.1796327670255",
-    "code": 302,
+    "lien": "https://www.aliexpress.com/item/1005012262695857.html?dp=ppr-es-1049860535&tt=CPS_NORMAL&sk=_okXhM1x&terminal_id=465d8c59197c44e88e2f1e5112e43460&afSmartRedirect=y",
+    "code": 200,
     "lu": false,
-    "domaine": "login.aliexpress.us",
-    "erreur": "HTTP 302",
+    "domaine": "aliexpress.com",
+    "erreur": "page anti-robot (captcha)",
     "bloque": true
    },
    "livraison_france": "oui",
-   "resume": "page du bon plan lue à 19:54 UTC : offre expirée, 168.0 affiché, code AEES20 + Pago con PayPal, marchand 171_4 ; login.aliexpress.us refuse les robots (HTTP 302) ; livraison France : oui",
-   "lectures": 31,
+   "resume": "page du bon plan lue à 06:49 UTC : offre expirée, 168.0 affiché, code AEES20 + Pago con PayPal, marchand 171_4 ; aliexpress.com refuse les robots (page anti-robot (captcha)) ; livraison France : oui",
+   "lectures": 32,
    "premiere_lecture": "2026-11-26T23:09+00:00"
   },
   "denicheur": "A",
@@ -48606,7 +48607,7 @@
    }
   ],
   "page_offre": {
-   "lu_le": "2026-12-03T19:53+00:00",
+   "lu_le": "2026-12-04T06:49+00:00",
    "lien_deal": "https://www.mydealz.de/deals/marshall-action-iii-box-2884574",
    "page_deal": {
     "code": 200,
@@ -48619,10 +48620,10 @@
    "code_promo": null,
    "marchand_page": "12622_1",
    "description": "The world\\u2019s largest shopping community with Europe\\u2019s leading shopping rewards company.",
-   "lien_marchand": "https://www.marshall.com/de/de/product/acton-iii?cjdata=MXxOfDB8WXww&pid=1006004&source=CJ&cjevent=4320be80ef5311f181ed00020a82b820",
+   "lien_marchand": "https://www.marshall.com/de/de/product/acton-iii?cjdata=MXxOfDB8WXww&pid=1006004&source=CJ&cjevent=cda5ff43efae11f1824a004d0a82b836",
    "type_page": "deal Pepper",
    "marchand": {
-    "lien": "https://www.marshall.com/de/de/product/acton-iii?cjdata=MXxOfDB8WXww&pid=1006004&source=CJ&cjevent=4320be80ef5311f181ed00020a82b820",
+    "lien": "https://www.marshall.com/de/de/product/acton-iii?cjdata=MXxOfDB8WXww&pid=1006004&source=CJ&cjevent=cda5ff43efae11f1824a004d0a82b836",
     "code": 200,
     "lu": true,
     "domaine": "marshall.com",
@@ -48648,8 +48649,8 @@
    },
    "prix_remonte": 299.0,
    "livraison_france": "inconnue",
-   "resume": "page du bon plan lue à 19:53 UTC : offre expirée, 148.88 affiché, marchand 12622_1 ; fiche marshall.com lue : 299.0 EUR, InStock ; livraison France : inconnue",
-   "lectures": 12,
+   "resume": "page du bon plan lue à 06:49 UTC : offre expirée, 148.88 affiché, marchand 12622_1 ; fiche marshall.com lue : 299.0 EUR, InStock ; livraison France : inconnue",
+   "lectures": 13,
    "premiere_lecture": "2026-11-29T19:43+00:00"
   },
   "denicheur": "A"
@@ -70608,18 +70609,18 @@
   },
   "canaux": null,
   "page_offre": {
-   "lu_le": "2026-12-03T19:44+00:00",
+   "lu_le": "2026-12-04T06:48+00:00",
    "lien_deal": "https://www.pepper.pl/promocje/motorola-edge-70-12512-ladowarka-1406451",
    "page_deal": {
     "code": 200,
     "lu": true
    },
    "expiree": false,
-   "prix_page": 1657.73,
-   "prix_ailleurs_annonce": 1709.0,
+   "prix_page": 1599.0,
+   "prix_ailleurs_annonce": null,
    "port_page": null,
    "code_promo": null,
-   "marchand_page": "81_2",
+   "marchand_page": "11_2",
    "description": "The world\\u2019s largest shopping community with Europe\\u2019s leading shopping rewards company.",
    "lien_marchand": "https://www.x-kom.pl/p/1486849-smartfon-telefon-motorola-edge-70-5g-12-512gb-bronze-green-120hz-+-ladowarka-68w.html?sm=pepper",
    "type_page": "deal Pepper",
@@ -70632,8 +70633,8 @@
     "bloque": true
    },
    "livraison_france": "non",
-   "resume": "page du bon plan lue à 19:44 UTC : offre active, 1657.73 affiché, marchand 81_2 ; x-kom.pl refuse les robots (HTTP 403) ; livraison France : non",
-   "lectures": 4,
+   "resume": "page du bon plan lue à 06:48 UTC : offre active, 1599.0 affiché, marchand 11_2 ; x-kom.pl refuse les robots (HTTP 403) ; livraison France : non",
+   "lectures": 5,
    "premiere_lecture": "2026-12-02T04:09+00:00"
   },
   "denicheur": "A"

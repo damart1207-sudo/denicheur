@@ -1,8 +1,38 @@
 {
- "tours_ok": 5632,
+ "tours_ok": 5633,
  "tours_echec": 13,
- "dernier_ok": "07/12 17:40",
+ "dernier_ok": "07/12 17:52",
  "evenements": [
+  {
+   "heure": "05/12 23:22",
+   "niveau": "erreur",
+   "etape": "moisson jetons",
+   "message": "HTTPError: HTTP Error 402: Payment Required"
+  },
+  {
+   "heure": "05/12 23:30",
+   "niveau": "erreur",
+   "etape": "moisson jetons",
+   "message": "HTTPError: HTTP Error 402: Payment Required"
+  },
+  {
+   "heure": "05/12 23:34",
+   "niveau": "erreur",
+   "etape": "moisson jetons",
+   "message": "HTTPError: HTTP Error 402: Payment Required"
+  },
+  {
+   "heure": "05/12 23:45",
+   "niveau": "erreur",
+   "etape": "moisson jetons",
+   "message": "HTTPError: HTTP Error 402: Payment Required"
+  },
+  {
+   "heure": "05/12 23:55",
+   "niveau": "erreur",
+   "etape": "moisson jetons",
+   "message": "HTTPError: HTTP Error 402: Payment Required"
+  },
   {
    "heure": "06/12 00:04",
    "niveau": "erreur",
@@ -1768,46 +1798,16 @@
    "message": "HTTPError: HTTP Error 402: Payment Required"
   },
   {
-   "heure": "07/12 17:44",
+   "heure": "07/12 17:52",
    "niveau": "erreur",
-   "etape": "demande_pays FR",
-   "message": "RuntimeError: HTTP 402 : {\n    \"version\": \"0.1.20261117\",\n    \"status_code\": 20000,\n    \"status_message\": \"Ok.\",\n    \"time\": \"0 sec.\",\n    \"cost\": 0,\n    \"tasks_count\": 1,\n    \"tasks_error\": 1,\n    \"tasks\": [\n        {\n            \"id\": \"12071644-3033-0367-0000-17f8d6414bcd\",\n            \"status_cod"
-  },
-  {
-   "heure": "07/12 17:44",
-   "niveau": "erreur",
-   "etape": "demande_pays DE",
-   "message": "RuntimeError: HTTP 402 : {\n    \"version\": \"0.1.20261117\",\n    \"status_code\": 20000,\n    \"status_message\": \"Ok.\",\n    \"time\": \"0 sec.\",\n    \"cost\": 0,\n    \"tasks_count\": 1,\n    \"tasks_error\": 1,\n    \"tasks\": [\n        {\n            \"id\": \"12071644-3033-0367-0000-c851d6d6c156\",\n            \"status_cod"
-  },
-  {
-   "heure": "07/12 17:44",
-   "niveau": "erreur",
-   "etape": "demande_pays ES",
-   "message": "RuntimeError: HTTP 402 : {\n    \"version\": \"0.1.20261117\",\n    \"status_code\": 20000,\n    \"status_message\": \"Ok.\",\n    \"time\": \"0 sec.\",\n    \"cost\": 0,\n    \"tasks_count\": 1,\n    \"tasks_error\": 1,\n    \"tasks\": [\n        {\n            \"id\": \"12071644-3033-0367-0000-24a1176916f7\",\n            \"status_cod"
-  },
-  {
-   "heure": "07/12 17:44",
-   "niveau": "erreur",
-   "etape": "demande_pays IT",
-   "message": "RuntimeError: HTTP 402 : {\n    \"version\": \"0.1.20261117\",\n    \"status_code\": 20000,\n    \"status_message\": \"Ok.\",\n    \"time\": \"0 sec.\",\n    \"cost\": 0,\n    \"tasks_count\": 1,\n    \"tasks_error\": 1,\n    \"tasks\": [\n        {\n            \"id\": \"12071644-3033-0367-0000-2672670d761a\",\n            \"status_cod"
-  },
-  {
-   "heure": "07/12 17:44",
-   "niveau": "erreur",
-   "etape": "demande_pays US",
-   "message": "RuntimeError: HTTP 402 : {\n    \"version\": \"0.1.20261117\",\n    \"status_code\": 40200,\n    \"status_message\": \"Payment Required.\",\n    \"time\": \"0 sec.\",\n    \"cost\": 0,\n    \"tasks_count\": 1,\n    \"tasks_error\": 1,\n    \"tasks\": null\n} |    \"version\": \"0.1.20261117\",\n    \"status_code\": 40200,\n    \"status_me"
-  },
-  {
-   "heure": "07/12 17:44",
-   "niveau": "erreur",
-   "etape": "demande_pays JP",
-   "message": "RuntimeError: HTTP 402 : {\n    \"version\": \"0.1.20261117\",\n    \"status_code\": 40200,\n    \"status_message\": \"Payment Required.\",\n    \"time\": \"0 sec.\",\n    \"cost\": 0,\n    \"tasks_count\": 1,\n    \"tasks_error\": 1,\n    \"tasks\": null\n} |    \"version\": \"0.1.20261117\",\n    \"status_code\": 40200,\n    \"status_me"
+   "etape": "moisson jetons",
+   "message": "HTTPError: HTTP Error 402: Payment Required"
   }
  ],
  "dernier_resume": {
-  "heure": "07/12 17:38",
-  "annonces": 459,
-  "nouvelles": 199,
+  "heure": "07/12 17:48",
+  "annonces": 458,
+  "nouvelles": 194,
   "examinees": 25,
   "alertes": 0
  }

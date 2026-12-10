@@ -1,20 +1,8 @@
 {
- "tours_ok": 6041,
+ "tours_ok": 6042,
  "tours_echec": 13,
- "dernier_ok": "10/12 08:18",
+ "dernier_ok": "10/12 08:32",
  "evenements": [
-  {
-   "heure": "08/12 13:24",
-   "niveau": "erreur",
-   "etape": "moisson jetons",
-   "message": "HTTPError: HTTP Error 402: Payment Required"
-  },
-  {
-   "heure": "08/12 13:35",
-   "niveau": "erreur",
-   "etape": "moisson jetons",
-   "message": "HTTPError: HTTP Error 402: Payment Required"
-  },
   {
    "heure": "08/12 13:45",
    "niveau": "erreur",
@@ -1802,13 +1790,25 @@
    "niveau": "erreur",
    "etape": "moisson jetons",
    "message": "HTTPError: HTTP Error 402: Payment Required"
+  },
+  {
+   "heure": "10/12 08:30",
+   "niveau": "erreur",
+   "etape": "apify_revente",
+   "message": "Indisponible: écriture du budget refusée | nces_leboncoin(nom) or [] if comparateurs.correspond(t, nom) and p >= prix_achat * 0.5]\n                              ^^^^^^^^^^^^^^^^^^^^^^^\ndenicheur.budget.Indisponible: écriture du budget refusée\n"
+  },
+  {
+   "heure": "10/12 08:32",
+   "niveau": "erreur",
+   "etape": "moisson jetons",
+   "message": "HTTPError: HTTP Error 402: Payment Required"
   }
  ],
  "dernier_resume": {
-  "heure": "10/12 08:15",
+  "heure": "10/12 08:25",
   "annonces": 465,
   "nouvelles": 208,
   "examinees": 25,
-  "alertes": 0
+  "alertes": 1
  }
 }

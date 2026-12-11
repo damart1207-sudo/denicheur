@@ -1,14 +1,8 @@
 {
- "tours_ok": 6181,
+ "tours_ok": 6182,
  "tours_echec": 13,
- "dernier_ok": "11/12 04:44",
+ "dernier_ok": "11/12 04:54",
  "evenements": [
-  {
-   "heure": "09/12 09:40",
-   "niveau": "erreur",
-   "etape": "budget temps",
-   "message": "tour arrêté après 15 produits sur 25 (526 s) : le reste sera revu au prochain tour"
-  },
   {
    "heure": "09/12 09:41",
    "niveau": "erreur",
@@ -1802,12 +1796,18 @@
    "niveau": "erreur",
    "etape": "moisson jetons",
    "message": "HTTPError: HTTP Error 402: Payment Required"
+  },
+  {
+   "heure": "11/12 04:54",
+   "niveau": "erreur",
+   "etape": "moisson jetons",
+   "message": "HTTPError: HTTP Error 402: Payment Required"
   }
  ],
  "dernier_resume": {
-  "heure": "11/12 04:41",
+  "heure": "11/12 04:51",
   "annonces": 465,
-  "nouvelles": 124,
+  "nouvelles": 149,
   "examinees": 25,
   "alertes": 0
  }

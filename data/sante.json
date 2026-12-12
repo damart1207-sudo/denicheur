@@ -1,14 +1,8 @@
 {
- "tours_ok": 6339,
+ "tours_ok": 6340,
  "tours_echec": 13,
- "dernier_ok": "12/12 03:27",
+ "dernier_ok": "12/12 03:37",
  "evenements": [
-  {
-   "heure": "10/12 08:30",
-   "niveau": "erreur",
-   "etape": "apify_revente",
-   "message": "Indisponible: écriture du budget refusée | nces_leboncoin(nom) or [] if comparateurs.correspond(t, nom) and p >= prix_achat * 0.5]\n                              ^^^^^^^^^^^^^^^^^^^^^^^\ndenicheur.budget.Indisponible: écriture du budget refusée\n"
-  },
   {
    "heure": "10/12 08:32",
    "niveau": "erreur",
@@ -1802,12 +1796,18 @@
    "niveau": "erreur",
    "etape": "moisson jetons",
    "message": "HTTPError: HTTP Error 402: Payment Required"
+  },
+  {
+   "heure": "12/12 03:37",
+   "niveau": "erreur",
+   "etape": "moisson jetons",
+   "message": "HTTPError: HTTP Error 402: Payment Required"
   }
  ],
  "dernier_resume": {
-  "heure": "12/12 03:24",
+  "heure": "12/12 03:34",
   "annonces": 466,
-  "nouvelles": 168,
+  "nouvelles": 162,
   "examinees": 25,
   "alertes": 0
  }

@@ -11127,7 +11127,7 @@
    }
   ],
   "page_offre": {
-   "lu_le": "2026-12-14T05:40+00:00",
+   "lu_le": "2026-12-14T22:13+00:00",
    "lien_deal": "https://www.pepper.pl/promocje/oral-b-io3-rozowa-szczoteczka-elektryczna-1409197",
    "page_deal": {
     "code": 200,
@@ -11144,14 +11144,15 @@
    "type_page": "deal Pepper",
    "marchand": {
     "lien": "https://allegro.pl/affiliate?redirect_url=https%3A%2F%2Fallegro.pl%2Foferta%2Foral-b-io3-rozowa-szczoteczka-elektryczna-17964645428%3Futm_medium%3Dafiliacja",
-    "code": null,
+    "code": 403,
     "lu": false,
     "domaine": "allegro.pl",
-    "erreur": "TimeoutError: The read operation timed out"
+    "erreur": "HTTP 403",
+    "bloque": true
    },
    "livraison_france": "non",
-   "resume": "page du bon plan lue à 05:40 UTC : offre expirée, 195.3 affiché, marchand 196_3 ; allegro.pl refuse les robots (TimeoutError: The read operation timed out) ; livraison France : non",
-   "lectures": 12,
+   "resume": "page du bon plan lue à 22:13 UTC : offre expirée, 195.3 affiché, marchand 196_3 ; allegro.pl refuse les robots (HTTP 403) ; livraison France : non",
+   "lectures": 13,
    "premiere_lecture": "2026-12-05T21:01+00:00"
   },
   "denicheur": "A"
@@ -33771,7 +33772,7 @@
    }
   ],
   "page_offre": {
-   "lu_le": "2026-12-14T05:35+00:00",
+   "lu_le": "2026-12-14T22:13+00:00",
    "lien_deal": "https://www.pepper.pl/promocje/robot-sprzatajacy-roborock-qrevo-edge-5v1-w-ratach-148306-zl-1410318",
    "page_deal": {
     "code": 200,
@@ -33795,8 +33796,8 @@
     "bloque": true
    },
    "livraison_france": "inconnue",
-   "resume": "page du bon plan lue à 05:35 UTC : offre active, 2665.73 affiché, marchand 1539_3 ; euro.com.pl refuse les robots (HTTP 403) ; livraison France : inconnue",
-   "lectures": 8,
+   "resume": "page du bon plan lue à 22:13 UTC : offre active, 2665.73 affiché, marchand 1539_3 ; euro.com.pl refuse les robots (HTTP 403) ; livraison France : inconnue",
+   "lectures": 9,
    "premiere_lecture": "2026-12-08T10:25+00:00"
   },
   "denicheur": "A"
@@ -66299,18 +66300,18 @@
    }
   ],
   "page_offre": {
-   "lu_le": "2026-12-14T05:35+00:00",
+   "lu_le": "2026-12-14T22:13+00:00",
    "lien_deal": "https://www.chollometro.com/ofertas/altavoz-portatil-marshall-emberton-iii-sonido-360-true-stereophonic-mas-de-32-h-de-autonomia-bluetooth-le-e-impermeabilidad-ip67-2111515?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=altavoz-portatil-marshall-emberton-iii-sonido-360-true-stereophonic-mas-de-32-h-de-autonomia-bluetooth-le-e-impermeabilidad-ip67-2111515",
    "page_deal": {
     "code": 200,
     "lu": true
    },
    "expiree": false,
-   "prix_page": 101.15,
-   "prix_ailleurs_annonce": 199.0,
+   "prix_page": 95.04,
+   "prix_ailleurs_annonce": null,
    "port_page": null,
    "code_promo": "FLASH15",
-   "marchand_page": "170_1",
+   "marchand_page": "173_2",
    "description": "La comunidad de compras m\\u00e1s grande del mundo",
    "lien_marchand": "https://www.elcorteingles.es/electronica/A52895638-7340055402255-pr-altavoz-portatil-marshall-emberton-iii-negro/?gad_source=7",
    "type_page": "deal Pepper",
@@ -66323,8 +66324,8 @@
     "bloque": true
    },
    "livraison_france": "non",
-   "resume": "page du bon plan lue à 05:35 UTC : offre active, 101.15 affiché, code FLASH15, marchand 170_1 ; elcorteingles.es refuse les robots (HTTP 403) ; livraison France : non",
-   "lectures": 4,
+   "resume": "page du bon plan lue à 22:13 UTC : offre active, 95.04 affiché, code FLASH15, marchand 173_2 ; elcorteingles.es refuse les robots (HTTP 403) ; livraison France : non",
+   "lectures": 5,
    "premiere_lecture": "2026-12-11T08:10+00:00"
   },
   "denicheur": "A"
@@ -105682,7 +105683,7 @@
    }
   ],
   "page_offre": {
-   "lu_le": "2026-12-14T05:35+00:00",
+   "lu_le": "2026-12-14T22:13+00:00",
    "lien_deal": "https://www.mydealz.de/deals/gothic-remake-2430eur-disc-playstation-5-ps5-amazon-es-2894940?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=gothic-remake-2430eur-disc-playstation-5-ps5-amazon-es-2894940",
    "page_deal": {
     "code": 200,
@@ -105690,33 +105691,25 @@
    },
    "expiree": false,
    "prix_page": 24.99,
-   "prix_ailleurs_annonce": 43.98,
+   "prix_ailleurs_annonce": 29.98,
    "port_page": null,
    "code_promo": null,
-   "marchand_page": "10_2",
+   "marchand_page": "3_2",
    "description": "The world\\u2019s largest shopping community with Europe\\u2019s leading shopping rewards company.",
    "lien_marchand": "https://www.amazon.es/dp/B0B9HNR2LS",
    "type_page": "deal Pepper",
    "marchand": {
     "lien": "https://www.amazon.es/dp/B0B9HNR2LS",
     "code": 200,
-    "lu": true,
+    "lu": false,
     "domaine": "amazon.es",
-    "titre": "Gothic PS5 : Amazon.es: Videogames",
-    "prix": null,
-    "prix_vus": [
-     17.01,
-     17.0,
-     1.0,
-     1.0,
-     17.01,
-     17.0
-    ],
-    "disponibilite": "en stock (panier)",
-    "extrait": "Gothic PS5 : Amazon.es: Videogames Skip to Main content About this item About this item About this item Buying options Compare with similar items Videos Reviews Keyboard shortcuts Search ALT + / Basket shift + ALT + C Home shift + ALT + H Orders shift + ALT + O Add to basket shift + ALT + K Product summary shift + ALT + D Show/Hide shortcuts shift + ALT + Z To move between items, use your keyboard's up or down arrows. .es Deliver to United States PC & Video Games Select the department you want to search in All Departments Alexa Skills Amazon Devices Amazon Global Store Amazon Haul Amazon Resale Apps & Games Audible Audiobooks Automotive Baby Beauty Books CDs & Vinyl Computers Digital Music D"
+    "erreur": "page anti-robot (captcha)",
+    "bloque": true
    },
    "livraison_france": "oui",
-   "resume": "page du bon plan lue à 05:35 UTC : offre active, 24.99 affiché, marchand 10_2 ; fiche amazon.es lue, en stock (panier) ; livraison France : oui"
+   "resume": "page du bon plan lue à 22:13 UTC : offre active, 24.99 affiché, marchand 3_2 ; amazon.es refuse les robots (page anti-robot (captcha)) ; livraison France : oui",
+   "lectures": 1,
+   "premiere_lecture": "2026-12-14T05:35+00:00"
   },
   "denicheur": "A"
  },

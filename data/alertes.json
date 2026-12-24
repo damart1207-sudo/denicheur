@@ -2925,7 +2925,7 @@
    }
   ],
   "page_offre": {
-   "lu_le": "2026-12-24T01:55+00:00",
+   "lu_le": "2026-12-24T19:46+00:00",
    "lien_deal": "https://www.pepper.pl/promocje/zegarek-meski-casio-g-shock-ga-2100-1a2er-1413594?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=zegarek-meski-casio-g-shock-ga-2100-1a2er-1413594",
    "page_deal": {
     "code": 200,
@@ -2942,14 +2942,15 @@
    "type_page": "deal Pepper",
    "marchand": {
     "lien": "https://allegro.pl/affiliate?redirect_url=https%3A%2F%2Fallegro.pl%2Foferta%2Fcasio-g-shock-ga-2100-1a2er-20bar-zegarek-meski-czarna-bransoleta-18964805718%3Futm_medium%3Dafiliacja",
-    "code": null,
+    "code": 403,
     "lu": false,
     "domaine": "allegro.pl",
-    "erreur": "TimeoutError: The read operation timed out"
+    "erreur": "HTTP 403",
+    "bloque": true
    },
    "livraison_france": "non",
-   "resume": "page du bon plan lue à 01:55 UTC : offre expirée, 219.25 affiché, code GIFT30, marchand 2139_1 ; allegro.pl refuse les robots (TimeoutError: The read operation timed out) ; livraison France : non",
-   "lectures": 17,
+   "resume": "page du bon plan lue à 19:46 UTC : offre expirée, 219.25 affiché, code GIFT30, marchand 2139_1 ; allegro.pl refuse les robots (HTTP 403) ; livraison France : non",
+   "lectures": 18,
    "premiere_lecture": "2026-12-11T17:14+00:00"
   },
   "denicheur": "A"
@@ -51877,7 +51878,7 @@
    }
   ],
   "page_offre": {
-   "lu_le": "2026-12-24T01:55+00:00",
+   "lu_le": "2026-12-24T19:46+00:00",
    "lien_deal": "https://www.hotukdeals.com/deals/it-takes-two-ps4-xbox-one-ps1799-switch-ps2299-switch-2-ps2297-5065242?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=it-takes-two-ps4-xbox-one-ps1799-switch-ps2299-switch-2-ps2297-5065242",
    "page_deal": {
     "code": 200,
@@ -51895,14 +51896,16 @@
    "marchand": {
     "lien": "https://www.amazon.com/dp/B0HJ6HJK6V",
     "code": 200,
-    "lu": false,
+    "lu": true,
     "domaine": "amazon.com",
-    "erreur": "page anti-robot (captcha)",
-    "bloque": true
+    "titre": "Amazon.com: It Takes Two | Nintendo Switch 2 |Cartridge I VideoGame |English : Video Games",
+    "prix": null,
+    "disponibilite": "en stock (panier)",
+    "extrait": "Amazon.com: It Takes Two | Nintendo Switch 2 |Cartridge I VideoGame |English : Video Games Skip to Main content About this item About this item About this item Buying options Compare with similar items Videos Reviews Keyboard shortcuts Search alt + / Cart shift + alt + C Home shift + alt + H Orders shift + alt + O Add to cart shift + alt + K Product summary shift + alt + D Show/Hide shortcuts shift + alt + Z To move between items, use your keyboard's up or down arrows. .us Delivering to Atlanta 30301 Update location Video Games Select the department you want to search in All Departments Alexa Skills Amazon Autos Amazon Devices Amazon Fresh Amazon Global Store Amazon Haul Amazon One Medical A"
    },
    "livraison_france": "inconnue",
-   "resume": "page du bon plan lue à 01:55 UTC : offre active, 15.18 affiché, marchand 1650_3 ; amazon.com refuse les robots (page anti-robot (captcha)) ; livraison France : inconnue",
-   "lectures": 12,
+   "resume": "page du bon plan lue à 19:46 UTC : offre active, 15.18 affiché, marchand 1650_3 ; fiche amazon.com lue, en stock (panier) ; livraison France : inconnue",
+   "lectures": 13,
    "premiere_lecture": "2026-12-15T07:05+00:00"
   },
   "denicheur": "A",
@@ -75707,7 +75710,7 @@
    }
   ],
   "page_offre": {
-   "lu_le": "2026-12-24T01:51+00:00",
+   "lu_le": "2026-12-24T19:46+00:00",
    "lien_deal": "https://www.pepper.pl/promocje/kontroler-bezprzewodowy-sony-playstation-5-dualsense-bialy-opis-microsoft-xbox-velocity-green-black-usb-c-carbon-black-1416910?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=kontroler-bezprzewodowy-sony-playstation-5-dualsense-bialy-opis-microsoft-xbox-velocity-green-black-usb-c-carbon-black-1416910",
    "page_deal": {
     "code": 200,
@@ -75731,8 +75734,8 @@
     "bloque": true
    },
    "livraison_france": "inconnue",
-   "resume": "page du bon plan lue à 01:51 UTC : offre active, 232.06 affiché, code PLUXEE17, marchand 71_2 ; inpost.pl refuse les robots (HTTP 403) ; livraison France : inconnue",
-   "lectures": 9,
+   "resume": "page du bon plan lue à 19:46 UTC : offre active, 232.06 affiché, code PLUXEE17, marchand 71_2 ; inpost.pl refuse les robots (HTTP 403) ; livraison France : inconnue",
+   "lectures": 10,
    "premiere_lecture": "2026-12-17T11:26+00:00"
   },
   "denicheur": "A"
@@ -91968,18 +91971,18 @@
    }
   ],
   "page_offre": {
-   "lu_le": "2026-12-24T01:55+00:00",
+   "lu_le": "2026-12-24T19:46+00:00",
    "lien_deal": "https://www.pepper.pl/promocje/lego-batman-76300-arkham-asylum-1418456?utm_source=rss&utm_medium=rss&utm_campaign=hot&utm_content=lego-batman-76300-arkham-asylum-1418456",
    "page_deal": {
     "code": 200,
     "lu": true
    },
    "expiree": true,
-   "prix_page": 169.99,
-   "prix_ailleurs_annonce": null,
+   "prix_page": 50.0,
+   "prix_ailleurs_annonce": 55.0,
    "port_page": null,
    "code_promo": null,
-   "marchand_page": "1092_1",
+   "marchand_page": "32_2",
    "description": "The world\\u2019s largest shopping community with Europe\\u2019s leading shopping rewards company.",
    "lien_marchand": "https://allegro.pl/affiliate?redirect_url=https%3A%2F%2Fallegro.pl%2Fprodukt%2Fklocki-lego-batman-76300-arkham-asylum-6eeda644-4554-415b-b14d-ba5da2025209%3FofferId%3D18168523330",
    "type_page": "deal Pepper",
@@ -91991,8 +91994,8 @@
     "erreur": "TimeoutError: The read operation timed out"
    },
    "livraison_france": "non",
-   "resume": "page du bon plan lue à 01:55 UTC : offre expirée, 169.99 affiché, marchand 1092_1 ; allegro.pl refuse les robots (TimeoutError: The read operation timed out) ; livraison France : non",
-   "lectures": 6,
+   "resume": "page du bon plan lue à 19:46 UTC : offre expirée, 50.0 affiché, marchand 32_2 ; allegro.pl refuse les robots (TimeoutError: The read operation timed out) ; livraison France : non",
+   "lectures": 7,
    "premiere_lecture": "2026-12-19T15:58+00:00"
   },
   "denicheur": "A"

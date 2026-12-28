@@ -3,10 +3,12 @@ import os, sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from denicheur import keepa
 R = {"seche": ["support seche cheveux ventouse", "support seche cheveux mains libres"],
-     "lunettes": ["lunettes de lecture avec lumiere led", "lunettes lampe led rechargeable"],
+     "lunettes": ["lampe frontale lunettes led rechargeable", "lunettes lampe led detecteur bricolage peche"],
      "suivi": ["support telephone suivi automatique visage", "trepied suivi visage 360"],
      "veilleuse": ["veilleuse led detecteur de mouvement rechargeable lot", "lampe placard led detecteur mouvement sans fil lot de 4"],
      "fouet": ["fouet semi automatique inox", "fouet rotatif a pression"]}
+t = keepa._lire_url("https://api.keepa.com/token", {"key": keepa.cle()})
+print("@@T cle du site:", keepa.cle().endswith("h4bn"), "jetons", t.get("tokensLeft"))
 for k, qs in R.items():
     vus = set()
     for q in qs:

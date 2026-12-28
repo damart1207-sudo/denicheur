@@ -160,6 +160,8 @@ def main():
             cfg[cle] = [x.strip() for x in os.environ[env].split(",") if x.strip()]
     if os.environ.get("EBAY_PRIX_MIN", "").strip():
         cfg["prix_min"] = float(os.environ["EBAY_PRIX_MIN"])
+    if os.environ.get("EBAY_DETAILS_MAX", "").strip():
+        cfg["details_max"] = int(os.environ["EBAY_DETAILS_MAX"])
     api = Api(cfg["marche"])
     if cfg["boutiques"]:
         recherches = [("Boutique " + b, {"boutique": b, "cat": c}) for b in cfg["boutiques"] for c in cfg["categories"].values()]

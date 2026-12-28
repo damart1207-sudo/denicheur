@@ -18,6 +18,9 @@ on:
       completer:
         description: "true = ajouter aux résultats des dernières 48 h"
         default: "false"
+      details_max:
+        description: "plafond d'appels eBay de ce relevé (vide = 2200 ; quota 5000 par jour)"
+        default: ""
 permissions:
   contents: write
 concurrency:
@@ -39,6 +42,7 @@ jobs:
           EBAY_BOUTIQUES: ${{ github.event.inputs.boutiques }}
           EBAY_CATEGORIES: ${{ github.event.inputs.categories }}
           EBAY_COMPLETER: ${{ github.event.inputs.completer }}
+          EBAY_DETAILS_MAX: ${{ github.event.inputs.details_max }}
           EBAY_PRIX_MIN: ${{ github.event.inputs.prix_min }}
         run: python outils/ebay_boutiques.py
       - name: Enregistrer

@@ -5,13 +5,15 @@ run-name: ${{ (github.event.inputs.veille == 'true' || github.event.schedule == 
 #  toutes les heures (5 tours de 10 min dans un seul lancement) -> veille 24h/24 (très gros bons plans -> data/alertes.json, vérifiés par Claude chaque heure)
 #  03:33 / 11:33 / 16:33 UTC -> passages nuit / midi / soir, rapports à 5 h, 13 h, 18 h (Paris, hiver)
 on:
-  schedule:
-    # minutes décalées : GitHub saute souvent les horaires ronds quand il est chargé (nuit du 3 au 4/11 : passage de 2 h jamais lancé)
-    # Les trois passages quotidiens (5 h, 13 h, 18 h Paris) sont lancés par la tâche planifiée Claude « Dénicheur – passages et
-    # rapports » (horaires GitHub trop souvent sautés, 04/11/2026). Ne reste ici que la veille horaire, en secours de la chaîne.
-    - cron: "23 * * * *"
-    # lundi 05:03 UTC : rapport demande par pays (Amigo, ≈ 0,55 $ DataForSEO par semaine)
-    - cron: "3 5 * * 1"
+  # LANCEMENTS AUTOMATIQUES COUPÉS le 28/12/2026 à la demande de David (veille horaire + rapport du lundi).
+  # Pour réactiver : retirer les # du bloc ci-dessous ET créer la variable de dépôt VEILLE_ACTIVE = true.
+  # schedule:
+  #   # minutes décalées : GitHub saute souvent les horaires ronds quand il est chargé (nuit du 3 au 4/11 : passage de 2 h jamais lancé)
+  #   # Les trois passages quotidiens (5 h, 13 h, 18 h Paris) sont lancés par la tâche planifiée Claude « Dénicheur – passages et
+  #   # rapports » (horaires GitHub trop souvent sautés, 04/11/2026). Ne reste ici que la veille horaire, en secours de la chaîne.
+  #   - cron: "23 * * * *"
+  #   # lundi 05:03 UTC : rapport demande par pays (Amigo, ≈ 0,55 $ DataForSEO par semaine)
+  #   - cron: "3 5 * * 1"
   workflow_dispatch:
     inputs:
       passage:
@@ -54,6 +56,8 @@ concurrency:
 
 jobs:
   passage:
+    # la veille se relançait elle-même en boucle : bloquée tant que la variable VEILLE_ACTIVE ne vaut pas true (28/12/2026)
+    if: github.event.inputs.veille != 'true' || vars.VEILLE_ACTIVE == 'true'
     runs-on: ubuntu-latest
     # garde-fou : la veille (4 tours de 10 min au plus, chacun coupé à 10 min + moisson 4 min + écarts 3 min 30) tient dans 80 min ;
     # un passage complet dure 40 à 45 min (délai interne 45 min) : 58 min pour qu'il ne soit jamais coupé avant d'avoir écrit.

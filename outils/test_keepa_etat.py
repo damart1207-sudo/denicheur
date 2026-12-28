@@ -3,7 +3,7 @@ import os, sys, gzip, urllib.request, urllib.error
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from denicheur import keepa
 k = keepa.cle()
-print("@@S cle presente", bool(k), "longueur", len(k))
+print("@@S meme cle que le site:", k.endswith("h4bn"))
 def lire(r):
     b = r.read()
     if b[:2] == b"\x1f\x8b": b = gzip.decompress(b)

@@ -12,6 +12,12 @@ on:
       prix_min:
         description: "prix minimum en euros (vide = 50)"
         default: ""
+      categories:
+        description: "catégories du fichier de réglages à relever (vide = toutes)"
+        default: ""
+      completer:
+        description: "true = ajouter aux résultats des dernières 48 h"
+        default: "false"
 permissions:
   contents: write
 concurrency:
@@ -31,6 +37,8 @@ jobs:
           EBAY_CLIENT_SECRET: ${{ secrets.EBAY_CLIENT_SECRET }}
           EBAY_MOTS: ${{ github.event.inputs.mots }}
           EBAY_BOUTIQUES: ${{ github.event.inputs.boutiques }}
+          EBAY_CATEGORIES: ${{ github.event.inputs.categories }}
+          EBAY_COMPLETER: ${{ github.event.inputs.completer }}
           EBAY_PRIX_MIN: ${{ github.event.inputs.prix_min }}
         run: python outils/ebay_boutiques.py
       - name: Enregistrer

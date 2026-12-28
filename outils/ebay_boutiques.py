@@ -138,6 +138,21 @@ def detail(api, s):
             "image": s.get("image", {}).get("imageUrl", "")}
 
 
+RISQUES = [("dépollution interdite", ("downpipe", "defap", "suppression fap", "suppression egr", "decata")),
+           ("vente réglementée", ("r32", "r410", "r134", "réfrigérant", "ivomec", "evomec", "ivermect", "fusil", "couteau", "laser", "vapot")),
+           ("batterie / produit dangereux", ("batterie", "lithium", "résine", "aérosol"))]
+GENERIQUE = ("", "sans marque", "senza marca", "generi", "généri", "markenlos", "unbranded", "qualité oe", "non applicable", "n/a", "aucune", "does not apply")
+
+
+def alertes(d):
+    t = (d["titre"] + " " + d["marque"]).lower()
+    a = [nom for nom, mots in RISQUES if any(m in t for m in mots)]
+    m = d["marque"].lower().strip(" -")
+    if m and not any(g and g in m for g in GENERIQUE):
+        a.append("marque " + d["marque"])
+    return a
+
+
 def main():
     cfg = lire(os.path.join(RACINE, "config/ebay_boutiques.json"), {})
     for cle, env in (("mots", "EBAY_MOTS"), ("boutiques", "EBAY_BOUTIQUES")):
@@ -151,14 +166,18 @@ def main():
     elif cfg["mots"]:
         recherches = [(m, {"mot": m}) for m in cfg["mots"]]
     else:
-        recherches = [(n, {"cat": c}) for n, c in cfg["categories"].items()]
-    vus, sources = {}, {}
+        voulues = [x.strip().lower() for x in os.environ.get("EBAY_CATEGORIES", "").split(",") if x.strip()]
+        recherches = [(n, {"cat": c}) for n, c in cfg["categories"].items() if not voulues or any(v in n.lower() for v in voulues)]
+    vus, sources, listes = {}, {}, []
     for nom, quoi in recherches:
         trouves = rechercher(api, cfg, **quoi)
         sources[nom] = sources.get(nom, 0) + len(trouves)
-        for s in trouves:
-            if s.get("price") and s.get("seller"):
-                vus.setdefault(s.get("legacyItemId") or s["itemId"], s)
+        listes.append([s for s in trouves if s.get("price") and s.get("seller")])
+    # une annonce de chaque recherche à tour de rôle : si le plafond d'appels est atteint, aucune catégorie n'est sacrifiée
+    for rang in range(max(map(len, listes), default=0)):
+        for l in listes:
+            if rang < len(l):
+                vus.setdefault(l[rang].get("legacyItemId") or l[rang]["itemId"], l[rang])
     print("Annonces par recherche :", sources)
     with ThreadPoolExecutor(8) as ex:
         details = [d for d in ex.map(lambda s: detail(api, s), list(vus.values())[:cfg["details_max"]]) if d]
@@ -177,7 +196,15 @@ def main():
         d["rythme_30j"] = round(d["vendus"] / max(d["age_j"], 30) * 30, 1) if d["age_j"] else None
         d["total"] = round(d["prix"] + d["port"], 2)
         d.update(calcul(d["total"], d["categorie"], cfg))
-    gardes = [d for d in details if d["vendus"] >= cfg["ventes_min"] and d["rythme_30j"] and d["age_j"] >= cfg["age_min_jours"]]
+        d["alertes"] = alertes(d)
+        d["releve"] = maintenant
+    gardes = [d for d in details if d["vendus"] >= cfg["ventes_min"] and d["rythme_30j"] and d["age_j"] >= cfg["age_min_jours"]
+              and d["prix"] >= cfg["prix_min"]]
+    if os.environ.get("EBAY_COMPLETER", "") == "true":  # ajoute ce relevé aux produits des dernières 48 h
+        connus = {d["id"] for d in details}
+        for d in lire(os.path.join(DOSSIER, "resultats.json"), {}).get("produits", []):
+            if d["id"] not in connus and d["prix"] >= cfg["prix_min"] and jours_depuis(d.get("releve") or maintenant) < 2:
+                gardes.append({**d, "alertes": alertes(d), "releve": d.get("releve") or maintenant})
     gardes.sort(key=lambda d: -d["rythme_30j"])
     parv = defaultdict(list)
     for d in gardes:
@@ -189,7 +216,7 @@ def main():
     os.makedirs(DOSSIER, exist_ok=True)
     bilan = {"date": maintenant, "marche": cfg["marche"], "reglages": {k: v for k, v in cfg.items() if k != "categories"},
              "recherches": sources, "annonces": len(vus), "avec_compteur": len(details), "gardes": len(gardes),
-             "appels_api": api.appels, "erreurs": dict(api.erreurs.most_common(8)), "boutiques": boutiques[:80], "produits": gardes[:300]}
+             "appels_api": api.appels, "erreurs": dict(api.erreurs.most_common(8)), "boutiques": boutiques[:80], "produits": gardes[:1000]}
     with open(os.path.join(DOSSIER, "suivi.json"), "w", encoding="utf-8") as f:
         json.dump(suivi, f, separators=(",", ":"))
     with open(os.path.join(DOSSIER, "resultats.json"), "w", encoding="utf-8") as f:

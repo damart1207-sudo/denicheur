@@ -41,6 +41,10 @@ def robot(nom, acteur, entree, plafond, attente=240):
                 for p in v[:10]: print("@@SOUS", nom, json.dumps(p, ensure_ascii=False)[:600])
     return items
 
+def relire(acteur, rang=0):
+    r = appel(f"acts/{acteur}/runs?desc=true&limit=5")["data"]["items"][rang]
+    x = appel(f"datasets/{r['defaultDatasetId']}/items?clean=true&limit=2000"); print("@@RELU", acteur, rang, r["startedAt"], len(x)); return x
+
 def page(u):
     try:
         r = urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/130 Safari/537.36", "Accept-Language": "fr"})
@@ -63,13 +67,13 @@ sans = [p for p in P if not p["ph"]]
 print("sans photo boutique:", [p["i"] for p in sans])
 for k in range(0, len(sans), 12):
     lot = sans[k:k+12]
-    for it in robot("ali%d" % k, "optiforge~aliexpress-search-scraper", {"searchQueries": [p["en"] for p in lot], "maxItemsPerSearch": 3, "sort": "orders", "currency": "EUR", "shipTo": "FR"}, 0.045):
+    for it in relire("optiforge~aliexpress-search-scraper", 1 if k == 0 else 0):
         for p in lot:
             if it.get("search_query") == p["en"]:
                 p.setdefault("ali", []).append([it.get("title", "")[:70], it.get("price"), it.get("sold"), it.get("rating"), it.get("url")])
                 if len(p["ph"]) < 2 and it.get("image"): p["ph"].append(it["image"])
 photos = {u: p for p in P for u in p["ph"]}
-for it in robot("photo1688", "automation-lab~1688-image-search-scraper", {"imageUrls": list(photos), "maxResultsPerImage": 5}, 0.16, 420):
+for it in relire("automation-lab~1688-image-search-scraper"):
     p = photos.get(it.get("queryImageUrl"))
     if p is None: print("photo inconnue", str(it.get("queryImageUrl"))[:80]); continue
     if it["offerId"] not in [o["id"] for o in p.setdefault("off", [])]:

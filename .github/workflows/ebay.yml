@@ -1,0 +1,44 @@
+name: Outil eBay
+# Lancé UNIQUEMENT à la main (demande de David, 28/12/2026). Gratuit : API eBay seule, aucun service payant.
+on:
+  workflow_dispatch:
+    inputs:
+      mots:
+        description: "mots à chercher, séparés par des virgules (vide = toutes les catégories)"
+        default: ""
+      boutiques:
+        description: "boutiques eBay à fouiller, séparées par des virgules"
+        default: ""
+      prix_min:
+        description: "prix minimum en euros (vide = 50)"
+        default: ""
+permissions:
+  contents: write
+concurrency:
+  group: outil-ebay
+jobs:
+  ebay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Relevé eBay
+        env:
+          EBAY_CLIENT_ID: ${{ secrets.EBAY_CLIENT_ID }}
+          EBAY_CLIENT_SECRET: ${{ secrets.EBAY_CLIENT_SECRET }}
+          EBAY_MOTS: ${{ github.event.inputs.mots }}
+          EBAY_BOUTIQUES: ${{ github.event.inputs.boutiques }}
+          EBAY_PRIX_MIN: ${{ github.event.inputs.prix_min }}
+        run: python outils/ebay_boutiques.py
+      - name: Enregistrer
+        run: |
+          git config user.name "denicheur-bot"
+          git config user.email "denicheur-bot@users.noreply.github.com"
+          git add data/ebay
+          git diff --cached --quiet && exit 0
+          git commit -q -m "Relevé eBay $(date -u +%Y-%m-%dT%H:%MZ)"
+          for essai in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0; sleep 8; done
+          exit 1

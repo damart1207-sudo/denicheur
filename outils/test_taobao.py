@@ -4,7 +4,7 @@ import json, os, re, time, urllib.parse, urllib.request
 T = os.environ["APIFY_TOKEN"].strip()
 API = "https://api.apify.com/v2/"
 PLAFOND = 0.50
-total = 0.0
+total = 0.18  # déjà dépensé au 1er test
 
 def appel(chemin, corps=None, methode="GET"):
     r = urllib.request.Request(API + chemin, method=methode, data=None if corps is None else json.dumps(corps).encode(),
@@ -56,21 +56,17 @@ for nom, u in (("panier", "https://www.aliexpress.us/item/3256812931125693.html"
     if m: photos[nom] = m.group(1)
 print("photos", photos)
 
-EN = {"panier": "cat bed woven rope scratcher", "sacoche": "bike pannier backpack 3 in 1", "scelleuse": "mini bag sealer rechargeable", "support": "hair dryer holder suction cup hands free"}
-ZH = {"panier": "编织猫窝 猫抓板", "sacoche": "自行车驮包 双肩包", "scelleuse": "迷你封口机 充电", "support": "吹风机支架 吸盘 免打孔"}
-ali = robot("ali_onedollar", "one_dollar_store~aliexpress-product-search-scraper", {"searchTerms": list(EN.values()), "maxItems": 10, "shipTo": "FR", "sortBy": "orders"}, 0.05)
-robot("ali_optiforge", "optiforge~aliexpress-search-scraper", {"searchQueries": list(EN.values()), "maxItemsPerSearch": 10, "sort": "orders", "currency": "EUR", "shipTo": "FR"}, 0.05)
-for i in ali:
-    for nom, mot in EN.items():
-        if i.get("searchTerm") == mot and i.get("imageUrl") and nom not in photos:
-            photos[nom] = i["imageUrl"]
-print("photos utilisées", photos)
-robot("tb_automatic", "automatic~taobao-1688-agent-search", {"keywords": list(ZH.values()), "platform": "both", "maxResults": 5, "maxTotalResults": 40}, 0.07)
-robot("tb_laptime", "laptime~taobao-scraper", {"searchQueries": list(ZH.values()), "maxItems": 8, "sort": "sales", "includeDetails": True, "telemetry": False}, 0.05)
-robot("tb_nicedev", "nice_dev~taobao-products-scraper", {"searchQueries": list(ZH.values()), "maxItems": 24, "maxItemsPerQuery": 6, "sortBy": "sales"}, 0.05)
-for nom in ("support", "panier", "sacoche"):
-    if nom in photos:
-        robot("photo_apivault_" + nom, "apivault_labs~1688-image-search", {"operation": "image_search", "imageUrl": photos[nom], "marketplace": "both", "maxResults": 8}, 0.03, 150)
-if "support" in photos:
-    robot("photo_dev00_support", "dev00~taobao-reverse-image-search", {"imageUrl": photos["support"], "num": 8}, 0.03, 150)
+photos["scelleuse"] = "https://img.alicdn.com/imgextra/i4/none.jpg"
+del photos["scelleuse"]
+ali = robot("ali_scelleuse", "optiforge~aliexpress-search-scraper", {"searchQueries": ["2 in 1 sealer cutter mini bag sealer"], "maxItemsPerSearch": 3, "sort": "orders", "currency": "EUR", "shipTo": "FR"}, 0.01)
+for a in ali:
+    if "Sealer Cutter" in a.get("title", "") or "2 In 1" in a.get("title", ""):
+        photos["scelleuse"] = a["image"]; print("photo scelleuse", a["url"], a["price"], a["image"]); break
+P = [photos[k] for k in ("support", "scelleuse") if k in photos]
+r = robot("ph_automatic", "automatic~1688-image-search", {"imageUrls": P, "marketplaces": ["1688", "taobao"], "maxResultsPerImage": 6, "includeDetails": True, "maxDetailsPerImage": 3}, 0.06)
+for i in r:
+    d = i.get("details") or {}
+    print("@@DET", json.dumps({"img": i.get("imageIndex"), "rank": i.get("rank"), "mk": i.get("marketplace") or i.get("platform"), "url": i.get("url"), "prix": i.get("priceCny"), "v": i.get("monthlySales"), "photo": i.get("imageUrl"),
+        "moq": d.get("minOrderQuantity"), "vendu": d.get("soldCount"), "poids": [k.get("weightKg") for k in (d.get("skus") or [])][:4], "skus": [[k.get("name"), k.get("priceCny")] for k in (d.get("skus") or [])][:4], "f": (d.get("supplier") or {}).get("companyName") or str(d.get("supplier"))[:150]}, ensure_ascii=False))
+robot("ph_autolab", "automation-lab~1688-image-search-scraper", {"imageUrls": P, "maxResultsPerImage": 6}, 0.03)
 print("@@TOTAL", round(total, 4))

@@ -61,3 +61,15 @@ for q, cat, prix in ETAPE.get("libre", []):
         print("@@LIBRE", json.dumps({"q": q, "total": d.get("total"), "ex": [[i["price"]["value"], i.get("image", {}).get("imageUrl"), i["itemId"], (i.get("shippingOptions") or [{}])[0].get("shippingCost", {}).get("value"), i["title"][:70]] for i in d.get("itemSummaries", [])[:40]]}, ensure_ascii=False))
     except Exception as e:
         print("@@LIBRE", q, type(e).__name__, str(e)[:200])
+
+IM = ETAPE.get("images", {})
+if IM:
+    R = {}
+    for k, u in IM.items():
+        try:
+            R[k] = base64.b64encode(urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0"}), timeout=20).read()).decode()
+        except Exception as e:
+            print("@@IMG", k, type(e).__name__)
+    z = json.dumps(R)
+    for k in range(0, len(z), 6000):
+        print("@@I", k // 6000, z[k:k + 6000].replace(" ", "~"))

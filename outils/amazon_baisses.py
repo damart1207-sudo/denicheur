@@ -4,6 +4,21 @@ import os,json,time,gzip,urllib.request,urllib.parse,urllib.error,statistics as 
 K=os.environ["KEEPA_API_KEY"]; B="https://api.keepa.com/"; J=1440; etat_j={"solde":None,"util":0}
 COTIS=.134; DECOTE=.8; NET=15; VENTES=100; ECART=1.15
 EXCLUS={"Mode","DVD et Blu-ray","CD et Vinyles","Livres","Boutique Kindle","Musique","Epicerie","Épicerie","Auto et Moto","Prime Video","Vêtements"}
+MARQUES="""apple beats bose sonos jbl sony samsung philips braun oral-b jabra marshall sennheiser logitech razer corsair steelseries hyperx nintendo playstation xbox microsoft google garmin fitbit polar xiaomi redmi poco honor oppo motorola anker soundcore ugreen tp-link netgear western sandisk crucial kingston seagate lexar intel amd asus acer msi lenovo hp dell lg iiyama aoc benq viewsonic epson canon brother nikon gopro dji insta360 dyson shark ninja roborock ecovacs dreame irobot rowenta tefal moulinex krups seb delonghi de'longhi nespresso melitta sage kitchenaid kenwood bosch siemens karcher kärcher makita dewalt ryobi stanley cuisinart magimix cosori babyliss remington ghd panasonic gillette foreo therabody theragun lego playmobil pokemon pokémon bandai hasbro mattel schleich vtech ravensburger asmodee barbie withings ring arlo eufy netatmo tomtom fujifilm instax polaroid kobo remarkable thrustmaster turtle ea ubisoft wmf le staub pyrex sodastream brita beurer omron medisana hoover bissell candy sharp tcl hisense nothing yamaha denon ultimate shokz creative elgato""".split()
+def marque(t,b):
+    x=((b or "")+" "+t).lower().replace(":"," ").replace("-"," ").split()[:5]; return any(m.replace("-"," ").split()[0] in x for m in MARQUES)
+def ebay_jeton():
+    a=base64.b64encode((os.environ["EBAY_CLIENT_ID"]+":"+os.environ["EBAY_CLIENT_SECRET"]).encode()).decode()
+    r=urllib.request.Request("https://api.ebay.com/identity/v1/oauth2/token",data=b"grant_type=client_credentials&scope=https%3A%2F%2Fapi.ebay.com%2Foauth%2Fapi_scope",headers={"Authorization":"Basic "+a,"Content-Type":"application/x-www-form-urlencoded"})
+    return json.loads(urllib.request.urlopen(r,timeout=30).read())["access_token"]
+def ebay(a,tok):
+    """offres neuves en France pour le même code-barres (prix port compris)"""
+    p={"gtin":a["ean"],"limit":50,"filter":"buyingOptions:{FIXED_PRICE},conditions:{NEW},itemLocationCountry:FR"}
+    try:
+        d=json.loads(urllib.request.urlopen(urllib.request.Request("https://api.ebay.com/buy/browse/v1/item_summary/search?"+urllib.parse.urlencode(p),headers={"Authorization":"Bearer "+tok,"X-EBAY-C-MARKETPLACE-ID":"EBAY_FR"}),timeout=30).read())
+    except Exception as e: return {"err":type(e).__name__}
+    l=sorted([round(float(i["price"]["value"])+float(((i.get("shippingOptions") or [{}])[0].get("shippingCost") or {}).get("value") or 0),2),i["title"][:60],i["itemId"]] for i in d.get("itemSummaries",[]))
+    return {"n":d.get("total",0),"l":l[:6]}
 def ap(ch,**p):
     p["key"]=K; u=B+ch+"?"+urllib.parse.urlencode(p)
     for e in range(4):
@@ -43,7 +58,8 @@ def analyse(p,serie):
     ref=min(m90,m365 or m90); jours=(deb-next((a for a,b in av if b>0),deb))/J
     plancher=min((b for a,b in av if b>0 and a>=deb-730*J),default=None)
     net=ref*DECOTE*(1-COTIS)/100-cur/100; brut=ref*DECOTE/100-cur/100
-    return {"asin":p["asin"],"titre":(p.get("title") or "")[:140],"rayon":((p.get("categoryTree") or [{}])[0] or {}).get("name"),"ean":(p.get("eanList") or [None])[0],"ventes":p.get("monthlySold") or 0,
+    if ref>200000: return None
+    return {"marque":p.get("brand"),"connue":marque(p.get("title") or "",p.get("brand")),"asin":p["asin"],"titre":(p.get("title") or "")[:140],"rayon":((p.get("categoryTree") or [{}])[0] or {}).get("name"),"ean":(p.get("eanList") or [None])[0],"ventes":p.get("monthlySold") or 0,
         "prix":cur/100,"habituel":ref/100,"m90":m90/100,"m365":(m365 or 0)/100,"plancher":(plancher or 0)/100,"baisse":round(100*(1-cur/ref)),"depuis_h":round((now-deb)/60,1),"suivi_j":round(jours),"revente":round(ref*DECOTE/100,2),"brut":round(brut,2),"net":round(net,2),"serie":serie,
         "r1":bool(plancher and plancher>=ECART*cur and jours>=90),"r2":(p.get("monthlySold") or 0)>=VENTES,"r3":net>=NET}
 def chercher(serie,mini=25):
@@ -65,5 +81,8 @@ def tour(series=(0,1)):
                     if a and a["rayon"] not in EXCLUS: R.append(a)
     print("@@ANALYSES",len(R),"r1",sum(a["r1"] for a in R),"r3",sum(a["r3"] for a in R),"OK",sum(a["r1"] and a["r2"] and a["r3"] for a in R),etat_j); return R
 if __name__=="__main__":
-    R=tour(); s=base64.b64encode(zlib.compress(json.dumps(R,ensure_ascii=False).encode(),9)).decode()
+    R=tour(); tok=ebay_jeton()
+    for a in R:
+        if a["connue"] and a["ean"] and a["net"]>=5: a["ebay"]=ebay(a,tok)
+    s=base64.b64encode(zlib.compress(json.dumps(R,ensure_ascii=False).encode(),9)).decode()
     for i in range(0,len(s),6000): print("@@Z tour",i//6000,s[i:i+6000])

@@ -52,7 +52,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from denicheur import ebay
 tok = ebay.jeton()
 for q, cat, prix in ETAPE.get("libre", []):
-    p = {"q": q, "limit": 60, "filter": f"buyingOptions:{{FIXED_PRICE}},price:[{prix}],priceCurrency:EUR,itemLocationCountry:FR"}
+    p = {"q": q, "limit": 60, "filter": f"buyingOptions:{{FIXED_PRICE}},price:[{prix}],priceCurrency:EUR" + (",itemLocationCountry:FR" if "doudou" in q else "")}
     if cat:
         p["category_ids"] = cat
     try:

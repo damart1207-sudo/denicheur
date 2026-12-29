@@ -52,12 +52,12 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from denicheur import ebay
 tok = ebay.jeton()
 for q, cat, prix in ETAPE.get("libre", []):
-    p = {"q": q, "limit": 60, "filter": f"buyingOptions:{{FIXED_PRICE}},price:[{prix}],priceCurrency:EUR" + (",itemLocationCountry:FR" if "doudou" in q else "")}
+    p = {"q": q, "limit": 60, "filter": f"buyingOptions:{{FIXED_PRICE}},price:[{prix}],priceCurrency:EUR" + (",itemLocationCountry:FR" if ETAPE.get("fr", True) else "")}
     if cat:
         p["category_ids"] = cat
     try:
         r = urllib.request.Request("https://api.ebay.com/buy/browse/v1/item_summary/search?" + urllib.parse.urlencode(p), headers={"Authorization": "Bearer " + tok, "X-EBAY-C-MARKETPLACE-ID": "EBAY_FR"})
         d = json.loads(urllib.request.urlopen(r, timeout=30).read())
-        print("@@LIBRE", json.dumps({"q": q, "total": d.get("total"), "ex": [[i["price"]["value"], (i.get("shippingOptions") or [{}])[0].get("shippingCost", {}).get("value"), i["title"][:70]] for i in d.get("itemSummaries", [])[:40]]}, ensure_ascii=False))
+        print("@@LIBRE", json.dumps({"q": q, "total": d.get("total"), "ex": [[i["price"]["value"], i.get("image", {}).get("imageUrl"), i["itemId"], (i.get("shippingOptions") or [{}])[0].get("shippingCost", {}).get("value"), i["title"][:70]] for i in d.get("itemSummaries", [])[:40]]}, ensure_ascii=False))
     except Exception as e:
         print("@@LIBRE", q, type(e).__name__, str(e)[:200])

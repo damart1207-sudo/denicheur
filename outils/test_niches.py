@@ -45,3 +45,19 @@ for t in ETAPE["taches"]:
     for k in range(0, len(z), 6000):
         print("@@Z", t["nom"], k // 6000, z[k:k + 6000])
 credit()
+
+# partie gratuite : API eBay officielle, annonces EN COURS (nombre et prix demandes)
+import sys
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from denicheur import ebay
+tok = ebay.jeton()
+for q, cat, prix in ETAPE.get("libre", []):
+    p = {"q": q, "limit": 60, "filter": f"buyingOptions:{{FIXED_PRICE}},price:[{prix}],priceCurrency:EUR,itemLocationCountry:FR"}
+    if cat:
+        p["category_ids"] = cat
+    try:
+        r = urllib.request.Request("https://api.ebay.com/buy/browse/v1/item_summary/search?" + urllib.parse.urlencode(p), headers={"Authorization": "Bearer " + tok, "X-EBAY-C-MARKETPLACE-ID": "EBAY_FR"})
+        d = json.loads(urllib.request.urlopen(r, timeout=30).read())
+        print("@@LIBRE", json.dumps({"q": q, "total": d.get("total"), "ex": [[i["price"]["value"], (i.get("shippingOptions") or [{}])[0].get("shippingCost", {}).get("value"), i["title"][:70]] for i in d.get("itemSummaries", [])[:40]]}, ensure_ascii=False))
+    except Exception as e:
+        print("@@LIBRE", q, type(e).__name__, str(e)[:200])

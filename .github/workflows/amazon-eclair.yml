@@ -1,0 +1,61 @@
+name: Alerte Amazon éclair
+# Accord de David du 30/12/2026. Jetons Keepa déjà payés, aucun autre service payant. S'arrête et se désactive seul après le 03/01/2027.
+on:
+  schedule:
+    - cron: "11,41 * * * *"   # filet de sécurité : ne fait rien si la surveillance tourne déjà
+  workflow_dispatch:
+    inputs:
+      relais:
+        description: "oui = relais automatique entre deux passages"
+        default: "non"
+permissions:
+  contents: read
+  actions: write
+jobs:
+  eclair:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Faut-il tourner
+        id: garde
+        run: |
+          date -u +%s > $RUNNER_TEMP/debut
+          if [ "$(date -u +%s)" -ge "$(date -u -d '2027-01-03 22:58' +%s)" ]; then
+            gh workflow disable amazon-eclair.yml; echo "go=non" >> $GITHUB_OUTPUT; exit 0; fi
+          if [ "${{ github.event.inputs.relais }}" = "oui" ]; then echo "go=oui" >> $GITHUB_OUTPUT; exit 0; fi
+          n=$(gh api "repos/$GH_REPO/actions/workflows/amazon-eclair.yml/runs?per_page=30" -q "[.workflow_runs[]|select(.status!=\"completed\" and .id!=${{ github.run_id }})]|length" || echo 1)
+          if [ "$n" = "0" ]; then echo "go=oui" >> $GITHUB_OUTPUT; else echo "go=non" >> $GITHUB_OUTPUT; fi
+      - if: steps.garde.outputs.go == 'oui'
+        uses: actions/checkout@v5
+      - if: steps.garde.outputs.go == 'oui'
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - if: steps.garde.outputs.go == 'oui'
+        uses: actions/cache/restore@v4
+        with:
+          path: etat_eclair
+          key: eclair-${{ github.run_id }}
+          restore-keys: eclair-
+      - name: Surveillance
+        if: steps.garde.outputs.go == 'oui'
+        env:
+          KEEPA_API_KEY: ${{ secrets.KEEPA_API_KEY }}
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          ECLAIR_ENVOI: "oui"
+          ECLAIR_DUREE_MIN: "170"
+        run: python -u outils/amazon_eclair.py
+      - if: always() && steps.garde.outputs.go == 'oui'
+        uses: actions/cache/save@v4
+        with:
+          path: etat_eclair
+          key: eclair-${{ github.run_id }}
+      - name: Relais
+        if: always() && steps.garde.outputs.go == 'oui'
+        run: |   # garde-fou : pas de relance en boucle si le passage a duré moins de 30 min (le filet de sécurité reprendra)
+          if [ $(( $(date -u +%s) - $(cat $RUNNER_TEMP/debut) )) -lt 1800 ]; then echo "passage trop court, pas de relais"; exit 0; fi
+          gh workflow run amazon-eclair.yml --ref main -f relais=oui
